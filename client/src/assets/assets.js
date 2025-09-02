@@ -9,6 +9,7 @@ import sample_img_1 from './sample_img_1.png'
 import sample_img_2 from './sample_img_2.png'
 import profile_img_1 from './profile_img_1.png'
 import profile_img_2 from './profile_img_2.png'
+import profile_img_3 from './profile_img_3.png'
 import step_icon_1 from './step_icon_1.svg'
 import step_icon_2 from './step_icon_2.svg'
 import step_icon_3 from './step_icon_3.svg'
@@ -62,21 +63,21 @@ export const stepsData = [
 export const testimonialsData = [
     {
         image: profile_img_1,
-        name: 'Sarah Chen',
+        name: 'Akshay Kumar ',
         role: 'Digital Artist',
         stars: 5,
         text: "Imagify has revolutionized my creative process. The AI understands artistic nuances and produces stunning results that align perfectly with my vision. A game-changer for digital artists!"
     },
     {
         image: profile_img_2,
-        name: 'Marcus Rodriguez',
-        role: 'Marketing Director',
+        name: 'Adarsh Kumar',
+        role: 'Director',
         stars: 5,
         text: "We use Imagify daily for our marketing campaigns. The speed and quality of generated images are exceptional, saving us countless hours on content creation. Highly recommended!"
     },
     {
-        image: profile_img_1,
-        name: 'Emily Parker',
+        image: profile_img_3,
+        name: 'Deepu Kumar',
         role: 'UI/UX Designer',
         stars: 5,
         text: "The versatility of Imagify is incredible. From mockups to concept art, it helps me visualize designs quickly. The intuitive interface makes it a joy to use in my design workflow."
