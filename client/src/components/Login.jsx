@@ -9,7 +9,8 @@ import { useNavigate } from 'react-router-dom'
 const Login = () => {
 
   const [state, setState] = useState('Login')
-  const { setShowLogin, backendUrl, setToken, setUser } = useContext(AppContext);
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const { setShowLogin, setToken, setUser } = useContext(AppContext);
   const navigate = useNavigate();
 
   const [name, setName] = useState('')
