@@ -8,7 +8,6 @@ import { motion } from 'framer-motion';
 const Dashboard = () => {
   const { user, token, backendUrl } = useContext(AppContext);
   const navigate = useNavigate();
-  const [isNameHovered, setIsNameHovered] = useState(false);
   const [stats, setStats] = useState({
     credits: 0,
     imagesGenerated: 0,
@@ -27,25 +26,21 @@ const Dashboard = () => {
       }
 
       try {
-        console.log('Fetching dashboard data with token:', token ? 'Yes' : 'No');
-        
+
         const [creditsResponse, generationsResponse] = await Promise.all([
           axios.get(`${backendUrl}/api/user/credits`, {
-            headers: { 
+            headers: {
               token,
               'Content-Type': 'application/json'
             }
           }),
           axios.get(`${backendUrl}/api/image/user-generations`, {
-            headers: { 
+            headers: {
               token,
               'Content-Type': 'application/json'
             }
           })
         ]);
-
-        console.log('Credits response:', creditsResponse.data);
-        console.log('Generations response:', generationsResponse.data);
 
         if (creditsResponse.data.success && generationsResponse.data.success) {
           setStats({
@@ -114,7 +109,7 @@ const Dashboard = () => {
         {/* Welcome Section with Quick Stats */}
         <div className="bg-gradient-to-r from-teal-500 to-orange-500 rounded-xl shadow-sm p-8 text-white mb-8 relative overflow-hidden">
           {/* Animated background elements */}
-          <motion.div 
+          <motion.div
             className="absolute inset-0 bg-gradient-to-r from-white/5 to-transparent"
             animate={{
               x: ['-100%', '100%'],
@@ -125,7 +120,7 @@ const Dashboard = () => {
               ease: "linear"
             }}
           />
-          
+
           <h1 className="text-3xl font-bold mb-4 relative">
             <motion.span
               className="inline-block cursor-default relative bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-transparent bg-clip-text"
@@ -191,8 +186,8 @@ const Dashboard = () => {
               👋
             </motion.span>
           </h1>
-          
-          <motion.p 
+
+          <motion.p
             className="text-lg opacity-90 mb-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -200,9 +195,9 @@ const Dashboard = () => {
           >
             Your creative journey continues...
           </motion.p>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <motion.div 
+            <motion.div
               className="bg-white/10 rounded-lg p-4 backdrop-blur-sm"
               whileHover={{ scale: 1.02, backgroundColor: 'rgba(255,255,255,0.15)' }}
               transition={{ type: "spring", stiffness: 300, damping: 15 }}
@@ -210,7 +205,7 @@ const Dashboard = () => {
               <p className="text-sm opacity-75">Available Credits</p>
               <p className="text-3xl font-bold">{stats.credits}</p>
             </motion.div>
-            <motion.div 
+            <motion.div
               className="bg-white/10 rounded-lg p-4 backdrop-blur-sm"
               whileHover={{ scale: 1.02, backgroundColor: 'rgba(255,255,255,0.15)' }}
               transition={{ type: "spring", stiffness: 300, damping: 15 }}
@@ -218,7 +213,7 @@ const Dashboard = () => {
               <p className="text-sm opacity-75">Images Created</p>
               <p className="text-3xl font-bold">{stats.imagesGenerated}</p>
             </motion.div>
-            <motion.div 
+            <motion.div
               className="bg-white/10 rounded-lg p-4 backdrop-blur-sm"
               whileHover={{ scale: 1.02, backgroundColor: 'rgba(255,255,255,0.15)' }}
               transition={{ type: "spring", stiffness: 300, damping: 15 }}
@@ -231,7 +226,7 @@ const Dashboard = () => {
 
         {/* Quick Actions Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <button 
+          <button
             onClick={handleGenerateClick}
             className="bg-teal-500 text-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all hover:scale-105"
           >
@@ -239,24 +234,24 @@ const Dashboard = () => {
             <h3 className="font-semibold">New Creation</h3>
             <p className="text-sm opacity-90 mt-1">Start generating</p>
           </button>
-          <Link 
-            to="/gallery" 
+          <Link
+            to="/gallery"
             className="bg-orange-500 text-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all hover:scale-105"
           >
             <div className="text-2xl mb-2">🖼️</div>
             <h3 className="font-semibold">Gallery</h3>
             <p className="text-sm opacity-90 mt-1">View your work</p>
           </Link>
-          <Link 
-            to="/buy" 
+          <Link
+            to="/buy"
             className="bg-purple-500 text-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all hover:scale-105"
           >
             <div className="text-2xl mb-2">⭐</div>
             <h3 className="font-semibold">Get Credits</h3>
             <p className="text-sm opacity-90 mt-1">Power up</p>
           </Link>
-          <Link 
-            to="/features" 
+          <Link
+            to="/features"
             className="bg-blue-500 text-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all hover:scale-105"
           >
             <div className="text-2xl mb-2">✨</div>
@@ -272,29 +267,29 @@ const Dashboard = () => {
             <div className="bg-white rounded-lg p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
               <div className="text-teal-600 text-lg mb-3">✨ Prompt Engineering</div>
               <p className="text-gray-600 mb-3">Be specific with details like style, mood, lighting, and perspective for better results.</p>
-              <button 
+              <button
                 onClick={handleGenerateClick}
                 className="text-teal-600 hover:text-teal-700 text-sm font-medium"
               >
                 Try Now →
               </button>
             </div>
-            
+
             <div className="bg-white rounded-lg p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
               <div className="text-orange-500 text-lg mb-3">🎨 Style Mixing</div>
               <p className="text-gray-600 mb-3">Combine different art styles like "watercolor meets cyberpunk" for unique creations.</p>
-              <button 
+              <button
                 onClick={handleGenerateClick}
                 className="text-orange-500 hover:text-orange-600 text-sm font-medium"
               >
                 Try Now →
               </button>
             </div>
-            
+
             <div className="bg-white rounded-lg p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
               <div className="text-purple-600 text-lg mb-3">🌟 Pro Tips</div>
               <p className="text-gray-600 mb-3">Use descriptive adjectives and reference specific artists or time periods for inspiration.</p>
-              <button 
+              <button
                 onClick={handleGenerateClick}
                 className="text-purple-600 hover:text-purple-700 text-sm font-medium"
               >
@@ -362,12 +357,6 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <style jsx>{`
-        @keyframes gradient {
-          0% { background-position: 0% 50%; }
-          100% { background-position: 200% 50%; }
-        }
-      `}</style>
     </div>
   );
 };

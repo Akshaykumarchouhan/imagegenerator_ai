@@ -15,15 +15,12 @@ const GenerationResult = () => {
   useEffect(() => {
     const fetchGeneration = async () => {
       try {
-        console.log('Fetching generation with ID:', id);
         const response = await axios.get(`${backendUrl}/api/image/generation/${id}`, {
-          headers: { 
+          headers: {
             token,
             'Content-Type': 'application/json'
           }
         });
-
-        console.log('Server response:', response.data);
 
         if (response.data.success) {
           setGeneration(response.data.generation);

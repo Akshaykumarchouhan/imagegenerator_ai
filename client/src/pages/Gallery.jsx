@@ -5,7 +5,7 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 
 const Gallery = () => {
-  const { user, token, backendUrl } = useContext(AppContext);
+  const { token, backendUrl } = useContext(AppContext);
   const [images, setImages] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -19,15 +19,12 @@ const Gallery = () => {
       }
 
       try {
-        console.log('Fetching gallery with token:', token);
         const response = await axios.get(`${backendUrl}/api/image/user-generations`, {
-          headers: { 
+          headers: {
             token,
             'Content-Type': 'application/json'
           }
         });
-
-        console.log('Gallery API response:', response.data);
 
         if (response.data.success) {
           // Use recentGenerations array from the response
@@ -41,11 +38,11 @@ const Gallery = () => {
         }
       } catch (error) {
         console.error('Gallery data fetch error:', error);
-        const errorMessage = error.response?.data?.message || 
-                            error.response?.data?.error || 
-                            'Failed to load gallery. Please try again.';
+        const errorMessage = error.response?.data?.message ||
+          error.response?.data?.error ||
+          'Failed to load gallery. Please try again.';
         setError(errorMessage);
-        
+
         if (error.response?.status === 401) {
           toast.error('Session expired. Please login again.');
         } else {
@@ -64,12 +61,12 @@ const Gallery = () => {
       const a = document.createElement('a');
       a.style.display = 'none';
       a.href = imageData;
-      
+
       // Create a filename from the prompt or use a timestamp
-      const fileName = prompt 
+      const fileName = prompt
         ? `ai-art-${prompt.replace(/[^a-zA-Z0-9]/g, '_').substring(0, 20)}.png`
         : `ai-image-${Date.now()}.png`;
-      
+
       a.download = fileName;
       document.body.appendChild(a);
       a.click();
@@ -84,9 +81,9 @@ const Gallery = () => {
   // Format date to be more readable
   const formatDate = (dateString) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'short', 
+    return date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
       day: 'numeric',
       hour: '2-digit',
       minute: '2-digit'
@@ -95,11 +92,11 @@ const Gallery = () => {
 
   if (isLoading) {
     return (
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0.2, y: 100 }}
         transition={{ duration: 1 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }} 
+        viewport={{ once: true }}
         className="min-h-[80vh] flex items-center justify-center"
       >
         <div className="text-center">
@@ -112,11 +109,11 @@ const Gallery = () => {
 
   if (error) {
     return (
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0.2, y: 100 }}
         transition={{ duration: 1 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }} 
+        viewport={{ once: true }}
         className="min-h-[80vh] flex items-center justify-center"
       >
         <div className="text-center">
@@ -134,21 +131,21 @@ const Gallery = () => {
   }
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0.2, y: 100 }}
       transition={{ duration: 1 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }} 
+      viewport={{ once: true }}
       className="min-h-[80vh] py-8 px-4"
     >
       <div className="max-w-7xl mx-auto">
         <h1 className="text-3xl font-bold text-center mb-2">Your AI Art Gallery</h1>
         <p className="text-gray-600 text-center mb-8">
-          {images.length > 0 
+          {images.length > 0
             ? `You've created ${images.length} amazing images!`
             : "Your creative journey starts here..."}
         </p>
-        
+
         {images.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-6xl mb-4">🎨</div>
@@ -159,7 +156,7 @@ const Gallery = () => {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {images.map((image, index) => (
-              <motion.div 
+              <motion.div
                 key={image._id || index}
                 className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow border border-gray-100"
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -168,9 +165,9 @@ const Gallery = () => {
                 whileHover={{ y: -5 }}
               >
                 <div className="aspect-square overflow-hidden relative">
-                  <img 
-                    src={image.imageUrl} 
-                    alt={image.prompt || 'AI generated image'} 
+                  <img
+                    src={image.imageUrl}
+                    alt={image.prompt || 'AI generated image'}
                     className="w-full h-full object-cover"
                   />
                   <button

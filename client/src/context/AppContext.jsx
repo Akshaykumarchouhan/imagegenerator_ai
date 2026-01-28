@@ -47,8 +47,7 @@ const AppContextProvider = (props) => {
                 }
             }
         } catch (error) {
-            console.log("here is error");
-            toast.error(`${error.message} here is error`)
+            toast.error(`${error.message}`)
         }
     }
 

@@ -1,11 +1,108 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 @import "tailwindcss";
 
-*{
-    font-family: Outfit;
+:root {
+    --cosmic-bg: #020617;
+    /* Slate 950 */
+    --neon-cyan: #06b6d4;
+    /* Cyan 500 */
+    --neon-purple: #a855f7;
+    /* Purple 500 */
+    --glass-border: rgba(255, 255, 255, 0.1);
 }
 
-.placeholder-color{
-    color:#e0e0e0;
+* {
+    font-family: Outfit;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cosmic-bg);
+    color: white;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+.placeholder-color {
+    color: #94a3b8;
+    /* Slate 400 */
     font-weight: 300;
+}
+
+/* Cosmic Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+    }
+}
+
+@keyframes gradient-x {
+
+    0%,
+    100% {
+        background-size: 200% 200%;
+        background-position: left center;
+    }
+
+    50% {
+        background-size: 200% 200%;
+        background-position: right center;
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 3s infinite;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #22d3ee, #e879f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: gradient-x 4s linear infinite;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
 }

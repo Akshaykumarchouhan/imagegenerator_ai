@@ -18,7 +18,7 @@ const Navbar = () => {
     const navItems = [
         { name: 'Home', path: '/' },
         { name: 'Gallery', path: '/gallery' },
-        { name: 'Features', path: '/features' },   
+        { name: 'Features', path: '/features' },
         { name: 'Pricing', path: '/buy' },
     ];
 
@@ -90,15 +90,15 @@ const Navbar = () => {
     };
 
     return (
-        <nav className='sticky top-0 z-40 bg-white/80 backdrop-blur-md shadow-sm' id='nav-bar' role="navigation">
+        <nav className='sticky top-0 z-40 bg-slate-950/50 backdrop-blur-xl border-b border-white/10' id='nav-bar' role="navigation">
             <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
                 <div className='flex items-center justify-between h-16'>
                     {/* Left side - Logo */}
                     <Link to='/' className="flex items-center flex-shrink-0" aria-label="Imagify Home">
-                        <img 
-                            src={assets.logo} 
-                            alt="Imagify Logo" 
-                            className="w-24 sm:w-28 lg:w-32 transition-transform hover:scale-105" 
+                        <img
+                            src={assets.logo}
+                            alt="Imagify Logo"
+                            className="w-24 sm:w-28 lg:w-32 transition-transform hover:scale-105"
                         />
                     </Link>
 
@@ -108,11 +108,10 @@ const Navbar = () => {
                             <Link
                                 key={item.path}
                                 to={item.path}
-                                className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${
-                                    location.pathname === item.path
-                                    ? 'text-blue-600 bg-blue-50/50'
-                                    : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50/50'
-                                }`}
+                                className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${location.pathname === item.path
+                                    ? 'text-cyan-400 bg-white/10'
+                                    : 'text-gray-300 hover:text-white hover:bg-white/5'
+                                    }`}
                                 aria-current={location.pathname === item.path ? 'page' : undefined}
                             >
                                 {item.name}
@@ -124,9 +123,9 @@ const Navbar = () => {
                     <div className="flex items-center space-x-4">
                         {user ? (
                             <div className="flex items-center space-x-4">
-                                <button 
+                                <button
                                     onClick={() => navigate('/result')}
-                                    className="hidden sm:flex items-center space-x-2 px-4 py-2 bg-blue-50/50 text-blue-600 rounded-full hover:bg-blue-100/50 transition-colors duration-200"
+                                    className="hidden sm:flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-cyan-400 border border-cyan-500/30 rounded-full hover:bg-cyan-500/30 transition-all duration-200"
                                     aria-label="Create new image"
                                 >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -134,66 +133,65 @@ const Navbar = () => {
                                     </svg>
                                     <span className="text-sm font-medium">Create</span>
                                 </button>
-                                
+
                                 <div className="hidden sm:flex items-center space-x-2">
-                                    <span className="text-sm font-medium text-gray-600">
+                                    <span className="text-sm font-medium text-gray-300">
                                         Credits: {credit}
                                     </span>
                                 </div>
 
                                 <div className="relative" ref={profileRef}>
-                                    <button 
+                                    <button
                                         onClick={() => setIsProfileOpen(!isProfileOpen)}
                                         onKeyDown={(e) => handleKeyDown(e, () => setIsProfileOpen(!isProfileOpen))}
-                                        className="flex items-center space-x-2 p-2 rounded-full hover:bg-gray-50/50 transition-colors"
+                                        className="flex items-center space-x-2 p-2 rounded-full hover:bg-white/10 transition-colors"
                                         aria-label="User menu"
                                         aria-expanded={isProfileOpen}
                                     >
-                                        <img 
+                                        <img
                                             src={user.avatar || assets.profile_icon}
-                                            alt="Profile" 
-                                            className="w-8 h-8 rounded-full object-cover"
+                                            alt="Profile"
+                                            className="w-8 h-8 rounded-full object-cover ring-2 ring-cyan-500/50"
                                         />
-                                        <svg className="hidden sm:block w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg className="hidden sm:block w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                         </svg>
                                     </button>
-                                    
-                                    <div 
-                                        className={`absolute right-0 mt-2 w-48 bg-white/90 backdrop-blur-md rounded-xl py-1 shadow-lg ring-1 ring-black ring-opacity-5 transition-all duration-200 ${
-                                            isProfileOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
-                                        }`}
+
+                                    <div
+                                        className={`absolute right-0 mt-2 w-48 bg-slate-900/90 backdrop-blur-xl rounded-xl py-1 shadow-2xl border border-white/10 ring-1 ring-black ring-opacity-5 transition-all duration-200 ${isProfileOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
+                                            }`}
                                         role="menu"
                                         onClick={() => setIsProfileOpen(false)}
                                     >
-                                        <div className="px-4 py-2 border-b border-gray-100">
-                                            <p className="text-sm font-medium text-gray-900">{user.name}</p>
-                                            <p className="text-xs text-gray-500">{user.email}</p>
+                                        <div className="px-4 py-2 border-b border-white/10">
+                                            <p className="text-sm font-medium text-white">{user.name}</p>
+                                            <p className="text-xs text-gray-400">{user.email}</p>
                                         </div>
-                                        <Link 
-                                            to="/dashboard" 
-                                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50/50 transition-colors"
+                                        <Link
+                                            to="/dashboard"
+                                            className="block px-4 py-2 text-sm text-gray-300 hover:bg-white/10 transition-colors"
                                             role="menuitem"
                                         >
                                             Dashboard
                                         </Link>
-                                        <Link 
-                                            to="/settings" 
-                                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50/50 transition-colors"
+                                        <Link
+                                            to="/settings"
+                                            className="block px-4 py-2 text-sm text-gray-300 hover:bg-white/10 transition-colors"
                                             role="menuitem"
                                         >
                                             Settings
                                         </Link>
-                                        <button 
-                                            onClick={() => navigate('/buy')} 
-                                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50/50 transition-colors"
+                                        <button
+                                            onClick={() => navigate('/buy')}
+                                            className="block w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/10 transition-colors"
                                             role="menuitem"
                                         >
                                             Upgrade Plan
                                         </button>
-                                        <button 
-                                            onClick={logout} 
-                                            className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50/50 transition-colors"
+                                        <button
+                                            onClick={logout}
+                                            className="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
                                             role="menuitem"
                                         >
                                             Sign out
@@ -206,7 +204,7 @@ const Navbar = () => {
                                 <button
                                     onClick={() => setShowLogin(true)}
                                     onKeyDown={(e) => handleKeyDown(e, () => setShowLogin(true))}
-                                    className="hidden md:block bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-all duration-200 hover:shadow-md hover:scale-105"
+                                    className="hidden md:block bg-gradient-to-r from-cyan-600 to-purple-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:from-cyan-500 hover:to-purple-500 transition-all duration-200 hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] hover:scale-105"
                                     aria-label="Login"
                                 >
                                     Login
@@ -246,22 +244,20 @@ const Navbar = () => {
                 {/* Mobile menu */}
                 <div
                     ref={mobileMenuRef}
-                    className={`md:hidden transition-all duration-300 ease-in-out ${
-                        isOpen
-                            ? 'opacity-100 max-h-screen'
-                            : 'opacity-0 max-h-0 pointer-events-none'
-                    }`}
+                    className={`md:hidden transition-all duration-300 ease-in-out ${isOpen
+                        ? 'opacity-100 max-h-screen'
+                        : 'opacity-0 max-h-0 pointer-events-none'
+                        }`}
                 >
                     <div className="px-2 pt-2 pb-3 space-y-1 border-t border-gray-200">
                         {navItems.map((item) => (
                             <Link
                                 key={item.path}
                                 to={item.path}
-                                className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
-                                    location.pathname === item.path
-                                        ? 'text-blue-600 bg-blue-50/50'
-                                        : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50/50'
-                                }`}
+                                className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${location.pathname === item.path
+                                    ? 'text-blue-600 bg-blue-50/50'
+                                    : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50/50'
+                                    }`}
                                 onClick={closeMobileMenu}
                             >
                                 {item.name}
