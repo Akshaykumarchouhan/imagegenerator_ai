@@ -24,7 +24,8 @@ const Header = () => {
       viewport={{ once: true }}>
 
       <motion.div
-        className='text-stone-500 inline-flex text-center gap-2 bg-white/10 backdrop-blur-md px-6 py-1 rounded-full border border-white/20'
+        className='text-stone-500 inline-flex text-center gap-2 bg-white px-6 py-1 rounded-full border border-neutral-500'
+        style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', borderColor: 'rgba(255, 255, 255, 0.2)' }}
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.8 }}

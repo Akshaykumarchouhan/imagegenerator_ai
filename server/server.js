@@ -12,7 +12,7 @@ const app = express()
 app.use(express.json())
 
 // Allow CORS from any origin
-app.use(cors({ origin: '*' }))
+app.use(cors())
 
 await connectDB()
 
